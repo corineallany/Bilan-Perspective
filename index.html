@@ -34,13 +34,13 @@ h2,main>p{text-align:center}
 <g transform="rotate(-6 300 220)"><rect x="70" y="55" width="460" height="330" fill="#efe2c2"/></g>
 <g transform="rotate(3 300 220)"><rect x="75" y="60" width="450" height="320" fill="#fff" stroke="#c8ab6b" stroke-dasharray="6 7" stroke-width="2"/></g>
 <rect x="235" y="42" width="130" height="34" fill="#c8ab6b" opacity=".7" transform="rotate(-4 300 60)"/>
-<g text-anchor="middle" fill="#4d0f1f"><text x="300" y="130" font-family="Karla" font-size="24">mon bilan 2026 &amp;</text>
+<g text-anchor="middle" fill="#4d0f1f"><text x="300" y="134" font-family="Gloock,serif" font-size="44">mon bilan 2026 &amp;</text>
 <text x="300" y="232" font-family="Parisienne,cursive" font-size="112">ma vision</text>
 <text x="300" y="342" font-family="Gloock,serif" font-size="112" fill="#861c30">2027</text></g>
 <path d="M150 254q150 30 300-8" fill="none" stroke="#c8ab6b" stroke-width="4" stroke-linecap="round"/>
 <g fill="none" stroke="#c8ab6b" stroke-width="3" stroke-linecap="round"><path d="M60 390q0-90 55-130M545 60q-10 80-65 105"/><path d="M75 340q-35-5-40-35 35 0 40 35M520 110q35 0 42 32-35 5-42-32"/></g>
 <use href="#f" transform="translate(118 255) scale(1.5)" color="#861c30"/><use href="#f" transform="translate(62 395) scale(1.9)" color="#e3c98f"/><use href="#f" transform="translate(542 58) scale(1.8)" color="#e3c98f"/><use href="#f" transform="translate(474 170)" color="#c8ab6b"/><use href="#f" transform="translate(535 385) scale(1.3)" color="#c8ab6b"/>
-<g font-size="38" fill="#861c30"><text x="105" y="130">✦</text><text x="470" y="330">✦</text><text x="130" y="360">✧</text></g></svg>
+<g font-size="38" fill="#861c30"><text x="105" y="100">✦</text><text x="470" y="330">✦</text><text x="130" y="360">✧</text></g></svg>
 <div class="notes"><blockquote class="note"><p>« Écris la vision, et grave-la sur des tablettes, afin que celui qui la lit puisse courir. Car la vision est encore pour un temps déterminé, et elle parle de la fin, et ne mentira pas. Si elle tarde, attends-la, car elle viendra sûrement, elle ne sera pas différée. »</p><cite>Habakuk 2.2-3, traduction Darby</cite></blockquote>
 <div class="note"><h3>Avant d’écrire, prie</h3><p>Prends un temps à part avec le Seigneur. Demande-lui de t’inspirer pour chaque domaine, relis ton année avec lui, puis écris ce qu’il met sur ton cœur. Garde cette vision précieusement, comme un trésor.</p></div></div>
 <a class="btn" href="#board">Ouvrir mon carnet</a></header>
@@ -122,11 +122,11 @@ const card=(q,x,y,w,h,z,rest)=>{c.fillStyle=q.bg;c.fillRect(x,y,w,h);c.fillStyle
 const pictures=(s,x,y,w,h,row)=>{const n=s.pics.length;s.pics.forEach((im,k)=>{const W=row?(w-10*(n-1))/n:w,H=row?h:(h-10*(n-1))/n;crop(c,im,row?x+k*(W+10):x,row?y:y+k*(H+10),W,H)})};
 const band=(name,y)=>{c.fillStyle="#5e1426";c.fillRect(40,y,1160,56);c.fillStyle="#f7eedb";c.font=F(32,1);c.fillText(name,62,y+39)};
 const half=780,body=half-68;
-const plan=s=>{const side=mode!="deux"&&s.pics.length;const w=side?684:1160;return fit(s,w,s.pics.length&&!side?body-230:body,34)};
+const plan=s=>{const side=mode!="deux"&&s.pics.length;const w=side?684:1160;return fit(s,w,s.pics.length&&!side?body-230:body,mode=="bilan"?56:34)};
 const drawHalf=(s,y)=>{band(s.name,y);const top=y+68,f=plan(s),side=mode!="deux"&&s.pics.length;let x=40,w=1160,t=top,h=body;
 if(side){pictures(s,40,top,460,body);x=516;w=684}else if(s.pics.length){const ph=body-f.need-12;pictures(s,40,top,1160,ph,1);t=top+ph+12;h=body-ph-12}
 const cw=colW(s,w);s.cols.forEach((q,i)=>card(q,x+i*(cw+16),t,cw,h,f.z));if(!s.cols.length)pictures(s,40,top,1160,body,1)};
-const drawFull=s=>{page();band(s.name,140);let t=208,h=1506;const f=fit(s,1160,s.pics.length?h-420:h,36),z=f?f.z:21;if(s.pics.length){const ph=f?Math.min(900,h-f.need-12):420;pictures(s,40,t,1160,ph,1);t+=ph+12;h-=ph+12}
+const drawFull=s=>{page();band(s.name,140);let t=208,h=1506;const f=fit(s,1160,s.pics.length?h-420:h,mode=="bilan"?60:36),z=f?f.z:21;if(s.pics.length){const ph=f?Math.min(900,h-f.need-12):420;pictures(s,40,t,1160,ph,1);t+=ph+12;h-=ph+12}
 const cw=colW(s,1160);let rest=s.cols.map((q,i)=>card(q,40+i*(cw+16),t,cw,h,z));while(rest.some(r=>r.length)){page();band(s.name+" (suite)",140);rest=rest.map((r,i)=>r.length?card(s.cols[i],40+i*(cw+16),208,cw,1506,z,r):r)}};
 page();pages.length=0;
 for(let i=0;i<list.length;){const a=list[i],b=list[i+1];if(b&&plan(a)&&plan(b)){page();drawHalf(a,140);drawHalf(b,934);i+=2}else{drawFull(a);i++}}
