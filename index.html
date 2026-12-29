@@ -27,6 +27,7 @@ header{text-align:center}.notes{display:flex;flex-wrap:wrap;justify-content:cent
 h2,main>p{text-align:center}
 .panel{background:var(--card);border-radius:18px;padding:18px;margin-top:14px}
 #edit{scroll-margin-top:12px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:12px auto}.duo>*{margin:0;padding:10px 8px;font-size:.92rem;line-height:1.25;text-align:center;display:flex;align-items:center;justify-content:center}
 </style></head><body><main>
 <header><svg viewBox="0 0 600 440" role="img" aria-label="Mon bilan 2026, ma vision 2027">
 <defs><g id="f"><path fill="currentColor" d="M0-30Q4-4 30 0Q4 4 0 30Q-4 4-30 0Q-4-4 0-30Z"/></g></defs>
@@ -50,9 +51,9 @@ h2,main>p{text-align:center}
 <div id="edit"></div>
 <h2>Emporter ma vision</h2>
 <p>Des PDF au format A4, à garder sur ton téléphone ou à imprimer pour ta chambre.</p>
-<button class="main" data-x="poster">Mon vision board 2027</button><button data-x="bilan">Mon bilan 2026</button><button data-x="vision">Mes perspectives 2027</button><button data-x="deux">Les deux ensemble</button>
+<div class="duo"><button class="main" data-x="poster">Mon vision board 2027</button><button data-x="bilan">Mon bilan 2026</button><button data-x="vision">Mes perspectives 2027</button><button data-x="deux">Les deux ensemble</button></div>
 <p>Pense à garder une copie de tes réponses, surtout avant de changer de téléphone.</p>
-<button id="save">Sauvegarder une copie</button><label class="btn">Restaurer une copie<input type="file" id="load" accept=".json" hidden></label>
+<div class="duo"><button id="save">Sauvegarder une copie</button><label class="btn">Restaurer une copie<input type="file" id="load" accept=".json" hidden></label></div>
 <p id="msg" role="status"></p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.1/jspdf.umd.min.js"></script>
